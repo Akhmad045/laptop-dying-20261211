@@ -34,6 +34,10 @@ def write_entry(path="/output/entry.txt"):
 
 def self_test():
     check(LINE)
+    # Criteria markers: 1% cue, fan voice, search-history punchline.
+    for needle in ("1% left", "fan", "search history"):
+        assert needle in LINE, needle
+    assert len(LINE) <= 100, "shorter wins ties"
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "entry.txt")
         write_entry(path)
